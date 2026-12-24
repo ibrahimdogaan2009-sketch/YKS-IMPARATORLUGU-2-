@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111827">
+<title>YKS İmparatorluğu</title>
+<style>
+:root{--bg:#0b1220;--panel:#151f31;--panel2:#1d2a40;--gold:#f4c95d;--text:#eef3fb;--muted:#aab7ca;--line:#33445e;--green:#4bb889;--red:#dc7373}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,sans-serif}
+header{padding:14px 16px;background:#111b2b;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0} .sub{color:var(--muted);font-size:12px;margin-top:3px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#202d42;border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:13px}.gold{color:var(--gold);font-weight:800}
+main{max-width:1200px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}.panelhead{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.panelhead h2{font-size:15px;margin:0}
+.mapwrap{position:relative;background:#172b37;overflow:hidden;touch-action:pan-y}.mapnote{font-size:11px;color:var(--muted);padding:8px 12px}
+svg{width:100%;height:auto;display:block;min-height:380px;background:linear-gradient(145deg,#183544,#223b45 60%,#172b37)}
+.land{stroke:#d5c79a;stroke-width:2;cursor:pointer;transition:filter .15s}.land:active{filter:brightness(1.3)}.land.owned{stroke:#f6d77e;stroke-width:3}.stateLabel{fill:#fff;font-size:18px;font-weight:800;paint-order:stroke;stroke:#152131;stroke-width:4px;stroke-linejoin:round;pointer-events:none}.cityLabel{fill:#fff;font-size:11px;font-weight:650;paint-order:stroke;stroke:#172331;stroke-width:3px;pointer-events:none}.castle{font-size:17px;pointer-events:none}
+.side{display:flex;flex-direction:column;gap:12px}.content{padding:13px}.muted{color:var(--muted)}button{border:0;border-radius:10px;padding:10px 12px;background:#31445f;color:white;font-weight:700;font-size:14px;cursor:pointer}button.primary{background:#9b7423;color:#fff4d4}button:disabled{opacity:.45}
+input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#0e1726;color:white;font-size:16px;margin:6px 0 10px}
+label{font-size:13px;color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+h3{font-size:17px;margin:0 0 6px}.big{font-size:24px;font-weight:850;color:var(--gold)}.notice{background:#332d1d;border:1px solid #6d5727;padding:10px;border-radius:10px;color:#ffe4a0;font-size:13px}
+.topiclist{display:grid;gap:7px}.topicitem{padding:9px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px}
+.small{font-size:12px}.progress{height:8px;background:#27364c;border-radius:9px;overflow:hidden;margin:8px 0}.progress span{height:100%;display:block;background:var(--green)}
+footer{max-width:1200px;margin:0 auto;padding:8px 14px 22px;color:var(--muted);font-size:11px}
+@media(max-width:760px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr}.mapwrap svg{min-height:330px}header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>🏰 YKS İmparatorluğu</h1><div class="sub">Öğrenci Yurdu'ndan büyük fetihlere</div></div>
+ <div class="stats"><div class="pill">👑 Altın: <span class="gold" id="gold">0</span></div><div class="pill">🏙️ Fethedilen: <b id="conquered">0</b>/9</div></div>
+</header>
+<main>
+<section class="panel">
+ <div class="panelhead"><h2>🗺️ İmparatorluk Haritası</h2><span class="small muted">Bir bölgeye dokun</span></div>
+ <div class="mapwrap">
+ <svg viewBox="0 0 720 520" role="img" aria-label="YKS İmparatorluğu strateji haritası">
+  <path d="M0 0H720V520H0Z" fill="#1a3440"/>
+  <path d="M0 400 Q120 350 230 410 T470 400 T720 420V520H0Z" fill="#214b50" opacity=".7"/>
+  <g id="regions">
+   <polygon class="land owned" data-id="capital" points="270,195 365,165 425,220 395,300 300,315 235,260" fill="#9b7423"/>
+   <polygon class="land" data-id="turkce" points="90,75 205,55 250,130 210,205 105,190 45,130" fill="#657a9c"/>
+   <polygon class="land" data-id="geo" points="260,35 385,40 420,110 365,165 250,130 205,55" fill="#8b6caa"/>
+   <polygon class="land" data-id="din" points="430,70 555,65 630,145 565,215 455,190 420,110" fill="#a16d78"/>
+   <polygon class="land" data-id="tarih" points="45,220 105,190 210,205 235,260 190,350 75,345 25,285" fill="#a07843"/>
+   <polygon class="land" data-id="edebiyat" points="455,190 565,215 625,300 555,365 440,340 395,300 425,220" fill="#a05f87"/>
+   <polygon class="land" data-id="ayt" points="205,365 300,315 395,300 440,340 400,435 275,455 185,420" fill="#547ca7"/>
+   <polygon class="land" data-id="tyt" points="75,345 190,350 205,365 185,420 120,480 35,435" fill="#638e6b"/>
+   <polygon class="land" data-id="cografya" points="555,365 625,300 700,355 675,455 575,490 500,445 440,435 440,340" fill="#a28b4e"/>
+   <polygon class="land" data-id="fen" points="385,40 500,15 640,35 690,100 630,145 555,65 430,70 420,110" fill="#5f9292" opacity=".98"/>
+  </g>
+  <g id="labels">
+   <text class="stateLabel" x="125" y="125" text-anchor="middle">Filozlar</text>
+   <text class="stateLabel" x="315" y="95" text-anchor="middle">Geometri</text>
+   <text class="stateLabel" x="530" y="135" text-anchor="middle">Din</text>
+   <text class="stateLabel" x="120" y="285" text-anchor="middle">Tarih</text>
+   <text class="stateLabel" x="520" y="280" text-anchor="middle">Edebiyat</text>
+   <text class="stateLabel" x="320" y="405" text-anchor="middle">AYT Mat.</text>
+   <text class="stateLabel" x="105" y="410" text-anchor="middle">TYT Mat.</text>
+   <text class="stateLabel" x="600" y="415" text-anchor="middle">Coğrafya</text>
+   <text class="stateLabel" x="545" y="60" text-anchor="middle">Fen</text>
+   <text class="stateLabel" x="330" y="250" text-anchor="middle">Öğrenci Yurdu</text>
+   <text class="cityLabel" x="330" y="270" text-anchor="middle">Başkent</text>
+  </g>
+  <g id="markers"></g>
+ </svg>
+ </div>
+ <div class="mapnote">Harita ilk sürümde şematik tasarımdır. Yakınlaştırma ve şehir düzeyindeki konu haritası sonraki geliştirme aşamasında eklenecek.</div>
+</section>
+<aside class="side">
+ <section class="panel">
+  <div class="panelhead"><h2>⏳ TYT 2027 Sayacı</h2><span class="small muted">TYT</span></div>
+  <div class="content">
+   <div class="big" id="countdown">Tarih bekleniyor</div>
+   <div class="small muted" id="countNote">ÖSYM 2027 TYT tarihini açıkladığında buraya eklenecek.</div>
+  </div>
+ </section>
+ <section class="panel">
+  <div class="panelhead"><h2>🏰 Bölge Bilgisi</h2><span class="small muted" id="regionStatus">Başkent</span></div>
+  <div class="content" id="regionPanel">
+   <h3>Öğrenci Yurdu</h3><p class="muted small">YKS İmparatorluğu'nun başlangıç şehri. Haritadaki bir devlete dokunarak bölge bilgilerini aç.</p>
+   <div class="notice">Fetih için bir bölge seç. İlk fetihte konu tamamlandı bilgisini ve çözdüğün soru sayısını gireceksin.</div>
+  </div>
+ </section>
+ <section class="panel">
+  <div class="panelhead"><h2>📜 İmparatorluk Kayıtları</h2></div>
+  <div class="content"><div class="row"><span class="small muted">Toplam çözülen soru</span><b id="totalQ">0</b></div><div class="row"><span class="small muted">Toplam kazanılan altın</span><b class="gold" id="totalGold">0</b></div><div class="progress"><span id="progress" style="width:0%"></span></div><div class="small muted" id="log">Henüz fetih kaydı yok.</div></div>
+ </section>
+</aside>
+</main>
+<footer>Veriler bu cihazın tarayıcısında saklanır. Tarayıcı verilerini temizlersen oyun kayıtları silinebilir. Bu sürümde TYT tarihi, ÖSYM duyurusundan sonra güncellenecektir.</footer>
+<script>
+const states=[
+{id:"turkce",name:"Filozlar Ülkesi",subject:"TYT Türkçe",color:"#657a9c",topics:["Sözcükte Anlam","Söz Yorumu","Deyim ve Atasözü","Cümlede Anlam","Paragraf","Paragrafta Anlatım Teknikleri","Paragrafta Düşünceyi Geliştirme Yolları","Ses Bilgisi","Yazım Kuralları","Noktalama İşaretleri"]},
+{id:"geo",name:"Geometri Krallığı",subject:"Geometri",color:"#8b6caa",topics:["Temel Geometrik Kavramlar","Doğruda Açılar","Üçgende Açılar","Üçgende Kenar-Açı İlişkileri","Özel Üçgenler","Üçgende Alan","Çokgenler","Dörtgenler","Çember ve Daire"]},
+{id:"din",name:"Din Aristokrasisi",subject:"Din Kültürü ve Felsefe",color:"#a16d78",topics:["Bilgi ve İnanç","Din ve İslam","İslam ve İbadet","Ahlak ve Değerler","Felsefeye Giriş","Bilgi Felsefesi","Varlık Felsefesi","Ahlak Felsefesi"]},
+{id:"tarih",name:"Tarih Sultanlığı",subject:"Tarih",color:"#a07843",topics:["Tarih ve Zaman","İnsanlığın İlk Dönemleri","Orta Çağ'da Dünya","İlk ve Orta Çağlarda Türk Dünyası","İslam Medeniyetinin Doğuşu","Türklerin İslamiyet'i Kabulü","Selçuklu Türkiyesi","Beylikten Devlete Osmanlı"]},
+{id:"edebiyat",name:"Edebiyat Prensliği",subject:"AYT Edebiyat",color:"#a05f87",topics:["Anlam Bilgisi","Şiir Bilgisi","Edebî Sanatlar","İslamiyet Öncesi Türk Edebiyatı","Geçiş Dönemi Edebiyatı","Halk Edebiyatı","Divan Edebiyatı","Tanzimat Edebiyatı","Servetifünun Edebiyatı","Millî Edebiyat"]},
+{id:"ayt",name:"Kuzey Matematik İmparatorluğu",subject:"AYT Matematik",color:"#547ca7",topics:["Fonksiyonlar","Polinomlar","İkinci Dereceden Denklemler","Karmaşık Sayılar","Parabol","Eşitsizlikler","Trigonometri","Logaritma","Diziler","Limit","Türev","İntegral"]},
+{id:"tyt",name:"Güney Matematik İsyancıları",subject:"TYT Matematik",color:"#638e6b",topics:["Temel Kavramlar","Sayı Basamakları","Bölme ve Bölünebilme","EBOB-EKOK","Rasyonel Sayılar","Basit Eşitsizlikler","Mutlak Değer","Üslü Sayılar","Köklü Sayılar","Çarpanlara Ayırma","Oran-Orantı","Problemler"]},
+{id:"cografya",name:"Coğrafya Kağanlığı",subject:"Coğrafya",color:"#a28b4e",topics:["Doğa ve İnsan","Dünya'nın Şekli ve Hareketleri","Coğrafi Konum","Harita Bilgisi","Atmosfer ve İklim","Sıcaklık","Basınç ve Rüzgârlar","Nem ve Yağış","İklim Tipleri","İç Kuvvetler","Dış Kuvvetler","Nüfus"]},
+{id:"fen",name:"Birleşmiş Fen Devletleri",subject:"TYT Fen",color:"#5f9292",topics:["Fizik Bilimine Giriş","Madde ve Özellikleri","Hareket ve Kuvvet","Isı ve Sıcaklık","Kimya Bilimi","Atom ve Periyodik Sistem","Kimyasal Türler Arası Etkileşimler","Canlıların Ortak Özellikleri","Hücre","Kalıtım"]}
+];
+const initial={gold:0,regions:{},logs:[]};
+let save={...initial};try{const raw=localStorage.getItem("yks_imparatorlugu_v1");if(raw)save=Object.assign({},initial,JSON.parse(raw));}catch(e){}
+let selected=null;
+function persist(){localStorage.setItem("yks_imparatorlugu_v1",JSON.stringify(save));renderStats();}
+function region(id){return states.find(s=>s.id===id)}
+function info(id){return save.regions[id]||{owned:false,completed:false,questions:0,lastReset:0,rebellion:0,history:[]}}
+function renderStats(){
+ document.getElementById("gold").textContent=save.gold;
+ const count=states.filter(s=>info(s.id).owned).length;
+ document.getElementById("conquered").textContent=count;
+ document.getElementById("totalQ").textContent=states.reduce((n,s)=>n+info(s.id).questions,0);
+ document.getElementById("totalGold").textContent=save.gold;
+ document.getElementById("progress").style.width=(count/states.length*100)+"%";
+ document.querySelectorAll(".land").forEach(el=>{const d=info(el.dataset.id);el.classList.toggle("owned",d.owned)});
+}
+function selectRegion(id){
+ selected=id;const s=region(id),d=info(id),panel=document.getElementById("regionPanel");
+ document.getElementById("regionStatus").textContent=d.owned?"İmparatorluk kontrolünde":"Bağımsız devlet";
+ const due=d.owned&&d.lastReset&&Date.now()-d.lastReset>=21*86400000;
+ let history=(d.history||[]).slice(-5).reverse().map(h=>`<div class="topicitem"><span>${new Date(h.date).toLocaleDateString("tr-TR")} · +${h.count} soru</span><b class="gold">+${h.count*2} altın</b></div>`).join("");
+ const topics=s.topics.map(t=>`<div class="topicitem"><span>${t}</span><span class="muted">Konu şehri</span></div>`).join("");
+ panel.innerHTML=`<h3>${s.name}</h3><div class="muted small">${s.subject}</div>
+ <div class="row" style="margin:10px 0"><div><div class="small muted">Toplam soru</div><b>${d.questions}</b></div><div><div class="small muted">Kazanılan altın</div><b class="gold">${d.questions*2}</b></div><div><div class="small muted">Durum</div><b>${d.owned?"Fethedildi":"Bağımsız"}</b></div></div>
+ ${d.owned?`<div class="notice">${due?"⚠️ İsyan zamanı geldi! Yeni çözdüğün soru sayısını girerek isyanı bastır.":`İsyan seviyesi: %${d.rebellion||0}. Son işlemden sonra 21 gün geçince yeniden soru kaydı isteyecek.`}</div>`:`<div class="notice">İlk fetih: Konuyu tamamladığını işaretle ve çözdüğün soru sayısını gir.</div>`}
+ <label>${d.owned?"Yeni çözdüğün soru sayısı":"Fetih için çözdüğün soru sayısı"}</label><input id="qcount" type="number" min="0" step="1" placeholder="Örn. 25">
+ ${d.owned?"":`<label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px;color:#fff"><input id="done" type="checkbox" style="width:auto;margin:0"> Konuyu tamamladım</label>`}
+ <button class="primary" id="submitQ">${d.owned?(due?"İsyanı bastır ve kaydet":"Soruları kaydet"):"Şehri fethet"}</button>
+ <h3 style="margin-top:14px">Konu şehirleri</h3><div class="topiclist">${topics}</div>
+ <h3 style="margin-top:14px">Son soru kayıtları</h3><div class="topiclist">${history||'<span class="muted small">Henüz soru kaydı yok.</span>'}</div>`;
+ document.getElementById("submitQ").onclick=()=>saveQuestions(id);
+}
+function saveQuestions(id){
+ const d=info(id),s=region(id),input=document.getElementById("qcount"),count=Math.floor(Number(input.value));
+ if(!Number.isFinite(count)||count<0){alert("Lütfen geçerli bir soru sayısı gir.");return}
+ if(!d.owned&&!document.getElementById("done").checked){alert("İlk fetih için konuyu tamamladığını işaretlemelisin.");return}
+ if(count===0&&!d.owned){alert("Fetih kaydı için çözdüğün soru sayısını gir.");return}
+ d.owned=true;d.completed=true;d.questions+=count;d.lastReset=Date.now();d.rebellion=0;d.history=d.history||[];d.history.push({date:Date.now(),count});
+ save.regions[id]=d;save.gold+=count*2;save.logs.unshift(`${s.name} için +${count} soru, +${count*2} altın.`);
+ document.getElementById("log").textContent=save.logs.slice(0,3).join(" • ");
+ persist();selectRegion(id);
+}
+document.querySelectorAll(".land").forEach(el=>el.addEventListener("click",()=>selectRegion(el.dataset.id)));
+function tick(){
+ states.forEach(s=>{const d=info(s.id);if(d.owned&&d.lastReset){const days=(Date.now()-d.lastReset)/86400000;d.rebellion=days>=21?60:Math.min(59,Math.floor(days/21*60));}});
+ const urgent=states.filter(s=>info(s.id).owned&&Date.now()-info(s.id).lastReset>=21*86400000);
+ if(urgent.length&&selected){selectRegion(selected)}
+}
+renderStats();tick();setInterval(tick,60000);
+const TYT_DATE=null; // ÖSYM 2027 TYT tarihi açıklandığında YYYY-MM-DD olarak eklenecek.
+function countdown(){
+ const el=document.getElementById("countdown"),note=document.getElementById("countNote");
+ if(!TYT_DATE){el.textContent="Tarih bekleniyor";note.textContent="ÖSYM 2027 TYT tarihini açıkladığında sayaç etkinleştirilecek.";return}
+ const diff=new Date(TYT_DATE+"T10:00:00+03:00").getTime()-Date.now();
+ if(diff<=0){el.textContent="TYT başladı / tamamlandı";return}
+ const day=Math.floor(diff/86400000),hour=Math.floor(diff%86400000/3600000),min=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);
+ el.textContent=`${day} gün ${hour} sa ${min} dk ${sec} sn`;
+}
+countdown();setInterval(countdown,1000);
+</script>
+</body></html>
